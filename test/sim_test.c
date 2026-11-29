@@ -2,7 +2,8 @@
 
 /* register chains, one of which fails to be read, unregister one of them, and run a simulation
  * with the rest. Run it with a memory checker to see that the chains, including their ABIs, are
- * destroyed by rkFDChainUnreg and rkFDDestroy. */
+ * destroyed by rkFDChainUnreg and rkFDDestroy. The simulation leaves the external wrenches of the
+ * contacts at the last step in the ABI of the links, which rkFDDestroy has to destroy. */
 int main(void)
 {
   rkFD fd;
@@ -32,6 +33,12 @@ int main(void)
   rkFDSetSolver( &fd, Vert );
   rkFDUpdateInit( &fd );
   while( rkFDTime(&fd) < 0.1 ) rkFDUpdate( &fd );
+  dis = zVecAlloc( 6 );
+  rkChainGetJointDisAll( rkFDCellChain(box[0]), dis );
+  zAssert( rkFDUpdate (box at rest on floor), fabs( zVecElemNC(dis,2) - 0.05 ) < 1.0e-3 );
+  zVecFree( dis );
+  zAssert( rkFDUpdate (external wrenches left in ABI),
+    !zListIsEmpty( rkLinkExtWrenchBuf( rkChainRoot( rkFDCellChain(box[0]) ) ) ) );
   rkFDUpdateDestroy( &fd );
   rkFDDestroy( &fd );
   return 0;
