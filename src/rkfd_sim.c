@@ -18,6 +18,7 @@
 
 void _rkFDCellDatFree(rkFDCellDat *ld)
 {
+  rkChainDestroyABI( rkFDCellDatChain(ld) );
   rkChainDestroy( rkFDCellDatChain(ld) );
 }
 
@@ -227,7 +228,7 @@ rkFDCell *rkFDChainRegFile(rkFD *fd, char filename[])
 
   lc = zAlloc( rkFDCell, 1 );
   if( !rkChainReadZTK( rkFDCellChain(lc), filename ) ){
-    _rkFDCellDatFree( &lc->data );
+    rkChainDestroy( rkFDCellChain(lc) );
     zFree( lc );
     return NULL;
   }
