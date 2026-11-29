@@ -217,11 +217,11 @@ static void _rkFDSolverMLCP(rkFDSolver *s)
     rkFDCDForEachRigidPair( s->cd, pd ){
       zListForEach( &(*pd)->vlist, cdv ){
         for( i=0; i<2; i++ ){
-          if( fabs( zMatElemNC(_prp(s)->a,offset+i,offset+i) ) < zTOL )
+          if( fabs( zMatElemNC(_prp(s)->a,offset+i+1,offset+i+1) ) < zTOL )
             ff[i] = 0;
           else
-            ff[i] = - ( zVecElemNC(_prp(s)->b,offset+i) + zRawVecInnerProd( zMatRowBuf(_prp(s)->a,offset+i), zVecBuf(_prp(s)->f), zVecSizeNC(_prp(s)->f) )
-                        - zMatElemNC(_prp(s)->a,offset+i,offset+i) * zVecElemNC(_prp(s)->f,offset+i) ) / zMatElemNC(_prp(s)->a,offset+i,offset+i);
+            ff[i] = - ( zVecElemNC(_prp(s)->b,offset+i+1) + zRawVecInnerProd( zMatRowBuf(_prp(s)->a,offset+i+1), zVecBuf(_prp(s)->f), zVecSizeNC(_prp(s)->f) )
+                        - zMatElemNC(_prp(s)->a,offset+i+1,offset+i+1) * zVecElemNC(_prp(s)->f,offset+i+1) ) / zMatElemNC(_prp(s)->a,offset+i+1,offset+i+1);
         }
 
         fnorm = zSqr( ff[0] ) + zSqr( ff[1] );
@@ -233,7 +233,7 @@ static void _rkFDSolverMLCP(rkFDSolver *s)
           zVecElemNC(_prp(s)->f,offset+1) = 0.0;
           zVecElemNC(_prp(s)->f,offset+2) = 0.0;
         } else if( fnorm > fs ){
-          fs /= fnorm;
+          fs = sqrt( fs / fnorm );
           zVecElemNC(_prp(s)->f,offset+1) = ff[0] * fs;
           zVecElemNC(_prp(s)->f,offset+2) = ff[1] * fs;
         } else {
