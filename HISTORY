@@ -1,3 +1,5 @@
+2026.11.28. Added contact_test to test rkFDSolverUpdate_Volume for a box at rest, sliding, on an elastic floor and stacked boxes, and rkFDSolverUpdate_Vert for a box at rest and sliding. [test]
+2026.11.28. Replaced rkCDColVolBREPVert with rkCDColVolCC3DVert in rkFDSolverColChk_Volume to compute the collision volumes not by B-Rep solids but by 3D cell complex. [rkfd_volume]
 2026.11.28. Added mlcp_test to test rkFDSolverUpdate_MLCP for a box at rest and a box sliding on the floor. [test]
 2026.11.28. Debugged _rkFDSolverMLCP for rkFDSolverUpdate_MLCP to compute the friction forces from the rows of the tangential axes, and to project them onto the friction cone with the correct ratio of the magnitudes. [rkfd_mlcp]
 2026.04.24. Applied renaming of zArrayClass to ZEDA_DEF_ARRAY_CLASS. [rkfd_cd, rkfd_chain]
