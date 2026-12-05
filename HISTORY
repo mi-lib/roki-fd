@@ -1,3 +1,5 @@
+2026.11.29. Added sim_test to test rkFDChainRegFile for a file that is not found, rkFDChainUnreg, and rkFDUpdate to leave the external wrenches of contacts in the ABI of a chain, which are to be destroyed by rkFDDestroy. [test]
+2026.11.29. Debugged _rkFDCellDatFree for rkFDDestroy and rkFDChainUnreg to destroy the ABI of a chain, and rkFDChainRegFile not to destroy the ABI of a chain that failed to be read. [rkfd_sim]
 2026.11.28. Added contact_test to test rkFDSolverUpdate_Volume for a box at rest, sliding, on an elastic floor and stacked boxes, and rkFDSolverUpdate_Vert for a box at rest and sliding. [test]
 2026.11.28. Replaced rkCDColVolBREPVert with rkCDColVolCC3DVert in rkFDSolverColChk_Volume to compute the collision volumes not by B-Rep solids but by 3D cell complex. [rkfd_volume]
 2026.11.28. Added mlcp_test to test rkFDSolverUpdate_MLCP for a box at rest and a box sliding on the floor. [test]
