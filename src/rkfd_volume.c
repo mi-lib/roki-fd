@@ -1003,8 +1003,7 @@ bool rkFDSolverUpdateInit_Volume(rkFDSolver *s)
 void rkFDSolverColChk_Volume(rkFDSolver *s, bool doUpRef)
 {
   zEchoOff();
-  /* rkCDColVolBREP( rkFDCDBase(rkFDSolverCD(s)) ); */
-  rkCDColVolBREPVert( rkFDCDBase(rkFDSolverCD(s)) );
+  rkCDColVolCC3DVert( rkFDCDBase(rkFDSolverCD(s)) );
   zEchoOn();
 }
 
