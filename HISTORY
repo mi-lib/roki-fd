@@ -1,3 +1,5 @@
+2026.12.08. Modified rkFDCDUpdate to reset the sizes of the arrays of pairs by zArraySetSize. [rkfd_cd]
+2026.12.08. Modified _rkFDCellDatInit, _rkFDCellDatSetOffset and _rkFDConnectJointState to initialize the state vectors of a cell by zArrayInit, and to make them borrow parts of the total state vectors by zVecAssignArray, as to conform to the buffer mode of arrays of ZEDA. [rkfd_sim]
 2026.12.05. Reflected new specification of zeda-makefile-gen.
 2026.11.29. Added sim_test to test rkFDChainRegFile for a file that is not found, rkFDChainUnreg, and rkFDUpdate to leave the external wrenches of contacts in the ABI of a chain, which are to be destroyed by rkFDDestroy. [test]
 2026.11.29. Debugged _rkFDCellDatFree for rkFDDestroy and rkFDChainUnreg to destroy the ABI of a chain, and rkFDChainRegFile not to destroy the ABI of a chain that failed to be read. [rkfd_sim]
