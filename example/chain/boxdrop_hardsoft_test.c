@@ -31,7 +31,7 @@ int main(int argc, char *argv[])
     zVecElemNC(dis[i],4) = zDeg2Rad(zRandF(-90.0, 90.0));
     zVecElemNC(dis[i],5) = zDeg2Rad(zRandF(-90.0, 90.0));
     rkFDChainSetDis( cell[i], dis[i] );
-    rkCDPairChainUnreg( rkFDCDBase(&fd.cd), rkFDCellChain(cell[i]) );
+    rkCDUnregisterPairChain( rkFDCDBase(&fd.cd), rkFDCellChain(cell[i]) );
   }
   rkFDChainRegFile( &fd, "../model/floor_hardsoft.ztk" );
 

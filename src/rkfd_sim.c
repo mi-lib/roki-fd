@@ -198,7 +198,7 @@ rkFDCell *_rkFDCellPush(rkFD *fd, rkFDCell *lc)
     return NULL;
   }
   /* cd reg */
-  rkCDChainReg( rkFDCDBase(&fd->cd), rkFDCellChain(lc), RK_CD_CELL_MOVE );
+  rkCDRegisterChain( rkFDCDBase(&fd->cd), rkFDCellChain(lc), RK_CD_CELL_MOVE );
   /* set contact info */
   zListForEach( &rkFDCDBase(&fd->cd)->plist, cdp ){
     if( cdp->data.ci == NULL ){
@@ -249,7 +249,7 @@ bool rkFDChainUnreg(rkFD *fd, rkFDCell *cell)
     }
     zListPurge( &fd->list, lc );
     /* cd reg */
-    rkCDChainUnreg( rkFDCDBase(&fd->cd), rkFDCellChain(lc) );
+    rkCDUnregisterChain( rkFDCDBase(&fd->cd), rkFDCellChain(lc) );
     _rkFDCellDatFree( &lc->data );
     zFree( lc );
     return true;

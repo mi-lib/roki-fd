@@ -1,3 +1,5 @@
+2026.12.27. Applied zero margin to rkCDColChkVert in rkFDSolverColChk_Vert and rkFDSolverColChk_MLCP in accordance with its new specification. [rkfd_vert, rkfd_mlcp]
+2026.12.27. Reflected renaming of rkCDChainReg, rkCDChainUnreg and rkCDPairChainUnreg to rkCDRegisterChain, rkCDUnregisterChain and rkCDUnregisterPairChain, respectively. [rkfd_sim, example]
 2026.12.08. Modified rkFDCDUpdate to reset the sizes of the arrays of pairs by zArraySetSize. [rkfd_cd]
 2026.12.08. Modified _rkFDCellDatInit, _rkFDCellDatSetOffset and _rkFDConnectJointState to initialize the state vectors of a cell by zArrayInit, and to make them borrow parts of the total state vectors by zVecAssignArray, as to conform to the buffer mode of arrays of ZEDA. [rkfd_sim]
 2026.12.05. Reflected new specification of zeda-makefile-gen.

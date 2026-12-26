@@ -373,7 +373,7 @@ void rkFDSolverColChk_Vert(rkFDSolver *s, bool doUpRef)
 {
   zEchoOff();
   /* if( doUpRef ) */
-  rkCDColChkVert( rkFDCDBase(rkFDSolverCD(s)) );
+  rkCDColChkVert( rkFDCDBase(rkFDSolverCD(s)), 0 );
   zEchoOn();
 }
 
