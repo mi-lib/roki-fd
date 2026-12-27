@@ -1,0 +1,6 @@
+[roki::contact]
+bind : ground body
+staticfriction : 0.5
+kineticfriction : 0.3
+compensation : 300.0
+relaxation : 6.667

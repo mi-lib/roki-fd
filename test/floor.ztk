@@ -1,0 +1,22 @@
+[roki::chain]
+name : floor
+
+[zeo::shape]
+type : box
+name : shape
+center : 0, 0, -0.2
+depth : 5.0
+width : 5.0
+height : 0.4
+
+[roki::link]
+name: link#00
+jointtype: fixed
+mass: 99.9
+stuff: ground
+inertia: {
+ 0.999, 0, 0
+ 0, 0.999, 0
+ 0, 0, 0.999
+}
+shape: shape

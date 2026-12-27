@@ -46,7 +46,7 @@ int main(int argc, char *argv[])
   zVecElemNC(dis[0],0) = zDeg2Rad(90);
   zVecElemNC(dis[0],1) =-zDeg2Rad(90);
   rkFDChainSetDis( cell[0], dis[0] );
-  rkCDPairChainUnreg( rkFDCDBase(&fd.cd), rkFDCellChain(cell[0]));
+  rkCDUnregisterPairChain( rkFDCDBase(&fd.cd), rkFDCellChain(cell[0]));
   /* chain 1 */
   dis[1] = zVecAlloc(rkChainJointSize(rkFDCellChain(cell[1])));
   zVecElemNC(dis[1],0) = 0.02;

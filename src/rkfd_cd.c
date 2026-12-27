@@ -34,8 +34,8 @@ void rkFDCDUpdate(rkFDCD *cd)
 {
   rkCDPair *cdp;
 
-  zArraySize(&cd->elast_pairs) = 0;
-  zArraySize(&cd->rigid_pairs) = 0;
+  zArraySetSize( &cd->elast_pairs, 0 );
+  zArraySetSize( &cd->rigid_pairs, 0 );
   zListForEach( &cd->cd.plist, cdp )
     if( cdp->data.is_col ){
       if( rkContactInfoType(cdp->data.ci) == RK_CONTACT_ELASTIC ){

@@ -18,6 +18,7 @@
 
 void _rkFDCellDatFree(rkFDCellDat *ld)
 {
+  rkChainDestroyABI( rkFDCellDatChain(ld) );
   rkChainDestroy( rkFDCellDatChain(ld) );
 }
 
@@ -71,9 +72,12 @@ void rkFDDestroy(rkFD *fd)
 
 void _rkFDCellDatSetOffset(rkFD *fd, rkFDCellDat *ld, int offset)
 {
+  int size;
+
   ld->_offset = offset;
-  zVecBufNC(&ld->_dis) = &zVecElemNC(fd->dis,offset);
-  zVecBufNC(&ld->_vel) = &zVecElemNC(fd->vel,offset);
+  size = rkChainJointSize( rkFDCellDatChain(ld) );
+  zVecAssignArray( &ld->_dis, size, &zVecElemNC(fd->dis,offset) );
+  zVecAssignArray( &ld->_vel, size, &zVecElemNC(fd->vel,offset) );
 }
 
 bool _rkFDAllocJointStatePush(rkFD *fd, rkFDCell *rlc)
@@ -177,10 +181,9 @@ rkFDCellDat *_rkFDCellDatJointFrictionPivotInit(rkFDCellDat *ld)
 rkFDCellDat *_rkFDCellDatInit(rkFDCellDat *ld)
 {
   rkChainAllocABI( rkFDCellDatChain(ld) );
-  ld->_dis.size = ld->_vel.size = ld->_acc.size = rkChainJointSize( rkFDCellDatChain(ld) );
-  ld->_dis.buf = NULL;
-  ld->_vel.buf = NULL;
-  ld->_acc.buf = NULL;
+  zArrayInit( &ld->_dis );
+  zArrayInit( &ld->_vel );
+  zArrayInit( &ld->_acc );
   _rkFDCellDatJointFrictionPivotInit( ld );
   return ld;
 }
@@ -195,7 +198,7 @@ rkFDCell *_rkFDCellPush(rkFD *fd, rkFDCell *lc)
     return NULL;
   }
   /* cd reg */
-  rkCDChainReg( rkFDCDBase(&fd->cd), rkFDCellChain(lc), RK_CD_CELL_MOVE );
+  rkCDRegisterChain( rkFDCDBase(&fd->cd), rkFDCellChain(lc), RK_CD_CELL_MOVE );
   /* set contact info */
   zListForEach( &rkFDCDBase(&fd->cd)->plist, cdp ){
     if( cdp->data.ci == NULL ){
@@ -227,7 +230,7 @@ rkFDCell *rkFDChainRegFile(rkFD *fd, char filename[])
 
   lc = zAlloc( rkFDCell, 1 );
   if( !rkChainReadZTK( rkFDCellChain(lc), filename ) ){
-    _rkFDCellDatFree( &lc->data );
+    rkChainDestroy( rkFDCellChain(lc) );
     zFree( lc );
     return NULL;
   }
@@ -246,7 +249,7 @@ bool rkFDChainUnreg(rkFD *fd, rkFDCell *cell)
     }
     zListPurge( &fd->list, lc );
     /* cd reg */
-    rkCDChainUnreg( rkFDCDBase(&fd->cd), rkFDCellChain(lc) );
+    rkCDUnregisterChain( rkFDCDBase(&fd->cd), rkFDCellChain(lc) );
     _rkFDCellDatFree( &lc->data );
     zFree( lc );
     return true;
@@ -290,11 +293,13 @@ void rkFDChainSetVel(rkFDCell *lc, zVec vel)
 void _rkFDConnectJointState(rkFD *fd, zVec dis, zVec vel, zVec acc)
 {
   rkFDCell *lc;
+  int size;
 
   zListForEach( &fd->list, lc ){
-    lc->data._dis.buf = &zVecElemNC(dis,lc->data._offset);
-    lc->data._vel.buf = &zVecElemNC(vel,lc->data._offset);
-    lc->data._acc.buf = &zVecElemNC(acc,lc->data._offset);
+    size = rkChainJointSize( rkFDCellChain(lc) );
+    zVecAssignArray( &lc->data._dis, size, &zVecElemNC(dis,lc->data._offset) );
+    zVecAssignArray( &lc->data._vel, size, &zVecElemNC(vel,lc->data._offset) );
+    zVecAssignArray( &lc->data._acc, size, &zVecElemNC(acc,lc->data._offset) );
     rkChainFK( rkFDCellChain(lc), &lc->data._dis );
     rkChainSetJointVelAll( rkFDCellChain(lc), &lc->data._vel );
     rkChainUpdateVel( rkFDCellChain(lc) );
